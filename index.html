@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>かんたん家計簿</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>かんたん家計簿</h1>
+
+    <!-- 表示する月の切り替え -->
+    <section class="month-nav">
+      <button id="prev-month" type="button" aria-label="前の月">◀</button>
+      <h2 id="current-month"></h2>
+      <button id="next-month" type="button" aria-label="次の月">▶</button>
+    </section>
+
+    <!-- 今月の合計 -->
+    <section class="summary">
+      <div class="card income">
+        <span>収入</span>
+        <strong id="total-income">¥0</strong>
+      </div>
+      <div class="card expense">
+        <span>支出</span>
+        <strong id="total-expense">¥0</strong>
+      </div>
+      <div class="card balance">
+        <span>残高</span>
+        <strong id="total-balance">¥0</strong>
+      </div>
+    </section>
+
+    <!-- 入力フォーム -->
+    <section class="form-area">
+      <h2>記録する</h2>
+      <form id="entry-form">
+        <div class="type-toggle">
+          <label><input type="radio" name="type" value="expense" checked> 支出</label>
+          <label><input type="radio" name="type" value="income"> 収入</label>
+        </div>
+        <label>
+          日付
+          <input type="date" id="date" required>
+        </label>
+        <label>
+          カテゴリ
+          <select id="category"></select>
+        </label>
+        <label>
+          金額（円）
+          <input type="number" id="amount" min="1" step="1" placeholder="例：1200" required>
+        </label>
+        <label>
+          メモ
+          <input type="text" id="memo" maxlength="50" placeholder="例：スーパーで買い物">
+        </label>
+        <button type="submit">追加する</button>
+      </form>
+    </section>
+
+    <!-- 一覧 -->
+    <section class="list-area">
+      <h2>今月の記録</h2>
+      <p id="empty-message">まだ記録がありません。</p>
+      <ul id="entry-list"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

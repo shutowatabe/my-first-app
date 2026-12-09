@@ -1,0 +1,187 @@
+/* 全体の基本設定 */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Helvetica Neue", Arial, "Hiragino Sans", "Meiryo", sans-serif;
+  background: #f4f6f8;
+  color: #333;
+}
+
+.container {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 1.6rem;
+  margin: 0 0 16px;
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin: 0 0 12px;
+}
+
+section {
+  margin-bottom: 20px;
+}
+
+/* 月の切り替え */
+.month-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.month-nav h2 {
+  margin: 0;
+  min-width: 140px;
+  text-align: center;
+}
+
+.month-nav button {
+  border: none;
+  background: #fff;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+/* 合計カード */
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 12px 8px;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.card span {
+  display: block;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.card strong {
+  font-size: 1.1rem;
+}
+
+.income strong { color: #1e88e5; }
+.expense strong { color: #e53935; }
+.balance strong { color: #333; }
+
+/* 入力フォーム */
+.form-area,
+.list-area {
+  background: #fff;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+#entry-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#entry-form label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+  gap: 4px;
+}
+
+#entry-form input,
+#entry-form select {
+  padding: 8px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.type-toggle {
+  display: flex;
+  gap: 16px;
+}
+
+.type-toggle label {
+  flex-direction: row !important;
+  align-items: center;
+}
+
+#entry-form button {
+  padding: 10px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 6px;
+  background: #43a047;
+  color: #fff;
+  cursor: pointer;
+}
+
+#entry-form button:hover {
+  background: #388e3c;
+}
+
+/* 一覧 */
+#entry-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#entry-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+#entry-list li:last-child {
+  border-bottom: none;
+}
+
+.entry-info {
+  flex: 1;
+}
+
+.entry-info .meta {
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.entry-amount.income { color: #1e88e5; }
+.entry-amount.expense { color: #e53935; }
+
+.delete-btn {
+  border: none;
+  background: transparent;
+  color: #aaa;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.delete-btn:hover {
+  color: #e53935;
+}
+
+#empty-message {
+  color: #888;
+  text-align: center;
+}

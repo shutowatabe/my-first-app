@@ -36,9 +36,10 @@ function saveEntries() {
 }
 
 // ===== 補助関数 =====
-// 数値を「¥1,234」の形にする
+// 数値を「¥1,234」の形にする（マイナスは「-¥1,234」）
 function formatYen(value) {
-  return "¥" + value.toLocaleString("ja-JP");
+  const sign = value < 0 ? "-" : "";
+  return sign + "¥" + Math.abs(value).toLocaleString("ja-JP");
 }
 
 // Date を「2026-12」の形にする
